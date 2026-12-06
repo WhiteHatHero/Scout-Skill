@@ -23,6 +23,14 @@ jobs:
       - run: python3 -m unittest discover -s tests -v
       - run: node --check bin/scout-guard.mjs
       - run: node bin/scout-guard.mjs status
-      - run: npm pack --dry-run
+      - name: Check npm package contents
+        run: |
+          npm pack --dry-run --json | node -e '
+            const fs = require("fs");
+            const files = new Set(JSON.parse(fs.readFileSync(0, "utf8"))[0].files.map(file => file.path));
+            for (const path of ["DISCLOSURE", "bin/scout-guard.mjs", "src/scout.py", "hooks/hooks.json", "plugin.json", ".claude-plugin/plugin.json"]) {
+              if (!files.has(path)) throw new Error(`Missing from npm package: ${path}`);
+            }
+          '
       - run: python3 -m json.tool plugin.json > /dev/null
       - run: python3 -m json.tool hooks/hooks.json > /dev/null

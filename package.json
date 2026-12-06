@@ -10,9 +10,10 @@
   "bugs": "https://github.com/WhiteHatHero/Scout-Skill/issues",
   "type": "module",
   "bin": { "scout-guard": "./bin/scout-guard.mjs" },
-  "files": ["bin/", "src/", "hooks/", "skills/", "commands/", "plugin.json", ".claude-plugin/", "README.md", "LICENSE"],
+  "files": ["bin/", "src/", "hooks/", "skills/", "commands/", "plugin.json", ".claude-plugin/", "README.md", "LICENSE", "DISCLOSURE"],
   "scripts": { "test": "python3 -m unittest discover -s tests -v" },
   "engines": { "node": ">=20" },
   "license": "MIT",
+  "contentPolicy": { "class": "dual-use" },
   "publishConfig": { "access": "public" }
 }

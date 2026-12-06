@@ -1,0 +1,12 @@
+Scout Guard is a defensive, local policy tool for agent tool calls.
+
+It inspects proposed tool names and arguments supplied by supported host hooks,
+scores a small set of risky patterns, and can ask the host to deny a tool call.
+The patterns include examples of destructive shell commands, secret transfer,
+remote script execution, permission changes, and external tool writes.
+
+Scout does not execute those example commands, scan remote systems, exfiltrate
+data, contain exploit payloads, or send inspected data to a service. Its
+intended use is to help a human notice and control potentially risky actions
+by their own coding agent. The package is published through npm's staged
+review process with maintainer approval and two-factor authentication.
