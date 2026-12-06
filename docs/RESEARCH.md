@@ -52,14 +52,18 @@ The workflows use current major versions of [checkout](https://github.com/action
 
 ## 8. Outstanding verification
 
-- GitHub account connection, public repository creation, and push.
 - npm package-name availability, account ownership, and trusted publisher activation.
 - Claude Code and Codex end-to-end hook smoke tests on installed, trusted versions.
-- Node/npm execution and package contents check in CI.
 - A larger benign/malicious fixture corpus to measure false positives and false negatives before promoting the tool beyond an experimental release.
 
 ## 9. Repository and release preparation (2026-12-05)
 
 The connected GitHub identity is `WhiteHatHero` (account ID `267874999`), with an all-repositories app installation. The user created the empty public repository `WhiteHatHero/Scout-Skill`, which the connector can access with write permission. The connector supports file and Git-object writes in an existing repository, but did not offer repository creation. This workspace has no GitHub browser-control tool, and shell DNS cannot resolve `github.com` or `registry.npmjs.org`. `package.json` now carries the exact repository, homepage, and issue URLs.
 
-The six Python unit tests passed again. Node and npm are still unavailable locally. A direct npm registry check failed because of DNS, and a web search did not prove the package name's availability or ownership. Do not tag a release or claim a published package until the owner checks the npm name, completes npm's trusted-publisher setup for `WhiteHatHero/Scout-Skill` and `.github/workflows/publish.yml`, configures the `npm-publish` environment, and verifies both host hook smoke tests. GitHub CI and CodeQL have not yet run.
+The six Python unit tests passed again. Node and npm are still unavailable locally. A direct npm registry check failed because of DNS, and a web search did not prove the package name's availability or ownership. Do not tag a release or claim a published package until the owner checks the npm name, completes npm's trusted-publisher setup for `WhiteHatHero/Scout-Skill` and `.github/workflows/publish.yml`, configures the `npm-publish` environment, and verifies both host hook smoke tests.
+
+## 10. Public repository upload and CI (2026-12-05 local time)
+
+The user created the empty public repository [WhiteHatHero/Scout-Skill](https://github.com/WhiteHatHero/Scout-Skill). The GitHub connector wrote an initial README commit, then one Git tree and commit containing the other 18 files. The resulting source commit is [`943a2ab`](https://github.com/WhiteHatHero/Scout-Skill/commit/943a2ab7cd1503cb517c9ccad6558cf43103f879). A read-back of its recursive Git tree found all 19 expected files. The repository is public and the connector reported write permission.
+
+[CI](https://github.com/WhiteHatHero/Scout-Skill/actions/runs/47590828427) and [CodeQL](https://github.com/WhiteHatHero/Scout-Skill/actions/runs/47590828207) both completed successfully for that exact commit. CI covered Python tests, Node CLI syntax and startup, JSON validation, and `npm pack --dry-run`. These automated checks do not replace the pending Claude Code and Codex installed-hook smoke tests. Dependabot started an Actions update PR separately; its checks do not change the verified main-branch result.
