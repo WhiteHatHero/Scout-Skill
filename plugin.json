@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "scout-guard",
+  "version": "0.1.0",
+  "description": "Local tool-use risk checks for Claude Code and Codex.",
+  "author": { "name": "Scout contributors" },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Scout Guard",
+        "shortDescription": "Local tool-use checks",
+        "longDescription": "Inspect supported local tool calls before execution and apply user-selected local policy modes.",
+        "developerName": "Scout contributors",
+        "category": "Developer Tools",
+        "capabilities": ["Interactive"],
+        "defaultPrompt": "Show Scout status and explain its current mode."
+      }
+    }
+  }
+}

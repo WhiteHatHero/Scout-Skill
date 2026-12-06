@@ -1,0 +1,18 @@
+{
+  "name": "scout-guard",
+  "version": "0.1.0",
+  "description": "Local tool-use guard for Claude Code and Codex",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WhiteHatHero/Scout-Skill.git"
+  },
+  "homepage": "https://github.com/WhiteHatHero/Scout-Skill#readme",
+  "bugs": "https://github.com/WhiteHatHero/Scout-Skill/issues",
+  "type": "module",
+  "bin": { "scout-guard": "./bin/scout-guard.mjs" },
+  "files": ["bin/", "src/", "hooks/", "skills/", "commands/", "plugin.json", ".claude-plugin/", "README.md", "LICENSE"],
+  "scripts": { "test": "python3 -m unittest discover -s tests -v" },
+  "engines": { "node": ">=20" },
+  "license": "MIT",
+  "publishConfig": { "access": "public" }
+}

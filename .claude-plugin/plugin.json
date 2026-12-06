@@ -1,0 +1,5 @@
+{
+  "name": "scout-guard",
+  "version": "0.1.0",
+  "description": "Local tool-use risk checks for Claude Code and Codex."
+}
