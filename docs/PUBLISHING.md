@@ -13,7 +13,7 @@ Scout Guard is prepared for npm, but no package has been published yet. The publ
 
 From the reviewed GitHub checkout, sign in with `npm login`, then run `npm stage publish`. npm's staged publishing can create a new package and requires a maintainer to inspect and approve the staged version with 2FA. The temporary `0.0.0-stage` placeholder may be public until approval. On npmjs.com, open **Staged Packages**, inspect the staged tarball and metadata, and approve `scout-guard@0.1.0`. The account owner can instead use `npm stage list`, `npm stage view <stage-id>`, `npm stage download <stage-id>`, and `npm stage approve <stage-id>`.
 
-Confirm that `npm view scout-guard version` returns `0.1.0` and that `npx scout-guard status` starts. `npx` contacts npm to install the CLI; Scout's runtime does not transmit inspected data.
+Confirm that `npm view scout-guard@0.1.0 version` returns `0.1.0`. Run `npx --yes scout-guard@0.1.0 status` from a directory outside the Scout-Skill checkout, such as `/tmp`, so npm cannot select the local package. A successful local `npx scout-guard status` inside the checkout does not prove that the public package is live. `npx` contacts npm to install the CLI; Scout's runtime does not transmit inspected data.
 
 ## Configure trusted publishing for later versions
 
